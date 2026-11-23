@@ -26,23 +26,37 @@ h1.title{font-size:clamp(30px,8.2vw,64px);white-space:nowrap;margin:8px 0 0}
 .hero p.goal{font-size:20px;color:var(--ink);font-weight:500}
 .rmap{display:flex;flex-direction:column;gap:12px}
 .rmap .intro{color:var(--dim);font-size:15px}
-.rhead,.rrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-.rhead span{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
-.node{position:relative;min-width:0;display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--deck);font-size:14px;line-height:1.45}
-.node+.node::before{content:"\2192";position:absolute;left:-17px;top:50%;transform:translateY(-50%);color:var(--dim)}
-.node.planned{background:transparent;border-style:dashed;color:var(--dim)}
-.node .name{font-weight:500;color:var(--ink)}
-.node.planned .name{color:var(--dim)}
-.node .links{display:flex;flex-wrap:wrap;gap:2px 10px}
-.node .st{font-family:var(--f-mono);font-size:11.5px;color:var(--dim)}
-.node .st.on{color:var(--sun)}
-.node .col{display:none}
-@media (max-width:700px){
-  .rhead{display:none}
-  .rrow{grid-template-columns:1fr;gap:20px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
-  .node+.node::before{content:"\2193";left:50%;top:-17px;transform:translateX(-50%)}
-  .node .col{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
-}
+.glegend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--dim)}
+.glegend span{display:inline-flex;align-items:center;gap:6px}
+.k{display:inline-block;width:18px;height:10px;border-radius:3px;border:1px solid var(--rule)}
+.k.on{background:var(--deck);border-color:var(--sun)}.k.wip{background:var(--deck);border-color:var(--link)}.k.plan{border-style:dashed}
+.k.back{border:0;border-top:2px dashed var(--sun);border-radius:0;height:0}
+.gwrap{border:1px solid var(--rule);border-radius:8px;background:var(--deck);padding:8px;overflow-x:auto}
+#rgraph{display:block;width:100%;min-width:720px;height:auto}
+#rgraph .ghead{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;fill:var(--dim)}
+.gnode{cursor:pointer}
+.gnode rect{fill:var(--void);stroke:var(--rule);stroke-width:1}
+.gnode.on rect{stroke:var(--sun)}.gnode.wip rect{stroke:var(--link)}.gnode.plan rect{stroke-dasharray:4 3}
+.gnode text{font-size:13.5px;fill:var(--ink)}
+.gnode.plan text{fill:var(--dim)}
+.gnode:focus{outline:none}.gnode:focus-visible rect{stroke-width:2.5}
+.gedge{fill:none;stroke:var(--rule);stroke-width:1.2;opacity:.9}
+.gedge.back{stroke:var(--sun);stroke-dasharray:5 4}
+.garrow{fill:var(--dim)}
+#rgraph.focus .gnode:not(.lit){opacity:.35}
+#rgraph.focus .gedge{opacity:.18}
+#rgraph.focus .gedge.lit{opacity:1;stroke:var(--sun);stroke-width:2}
+.gdetail{border:1px solid var(--rule);border-radius:8px;padding:12px 16px;font-size:14.5px}
+.gdetail h3{margin:0 0 4px;font-size:17px}
+.gdetail p{margin:4px 0}
+.gdetail dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:6px 0 0}
+.gdetail dt{color:var(--dim)}.gdetail dd{margin:0}
+.gst{font-family:var(--f-mono);font-size:11.5px;border:1px solid var(--rule);border-radius:3px;padding:0 6px;color:var(--dim);font-weight:400;white-space:nowrap}
+.gst.on{color:var(--sun);border-color:var(--sun)}.gst.wip{color:var(--link);border-color:var(--link)}
+.gl{color:var(--dim)}
+.glist summary{cursor:pointer;color:var(--dim)}
+.glist h3{font-size:15px;margin:12px 0 4px}
+.glist ul{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:6px}
 </style>
 <main>
   <nav class="nav"><a href="index.html" aria-current="page">Home</a><a href="library.html">Library</a><a href="research.html">Research</a><a href="parameters.html">Parameters</a><a href="routes.html">Routes</a><a href="https://solmaps.deepspacestrategy.org/">Maps</a><a href="https://github.com/bhanneke/deep-space-strategy">GitHub</a></nav>
@@ -63,44 +77,116 @@ h1.title{font-size:clamp(30px,8.2vw,64px);white-space:nowrap;margin:8px 0 0}
 
   <h2>Research map</h2>
   <div class="rmap">
-    <p class="intro">Each row runs from data to strategy: what we measure, which parameters follow from it, which investment cases they decide, and what that means for strategy.</p>
-    <div class="rhead" aria-hidden="true"><span>Data</span><span>Parameters</span><span>Economics</span><span>Strategy</span></div>
-
-    <div class="rrow">
-      <div class="node"><span class="col">Data</span><span class="name">Resource atlas</span><span class="links"><a href="https://solmaps.deepspacestrategy.org/atlas.html">Open the atlas</a></span><span class="st on">available</span></div>
-      <div class="node planned"><span class="col">Parameters</span><span class="name">Deposit quality, evidence grade, mining difficulty (gravity well)</span><span class="st">planned</span></div>
-      <div class="node planned"><span class="col">Economics</span><span class="name">Value of a good at each place, extraction cost, site case</span><span class="st">planned</span></div>
-      <div class="node planned"><span class="col">Strategy</span><span class="name">Where to build first</span><span class="st">planned</span></div>
-    </div>
-
-    <div class="rrow">
-      <div class="node"><span class="col">Data</span><span class="name">Transfer network</span><span class="links"><a href="https://solmaps.deepspacestrategy.org/solar-system-3d.html">solmaps</a><a href="https://solmaps.deepspacestrategy.org/growth-map.html">Growth map</a></span><span class="st on">available</span></div>
-      <div class="node"><span class="col">Parameters</span><span class="name">Δv, flight time, launch windows, cost per kg delivered</span><span class="links"><a href="https://solmaps.deepspacestrategy.org/technical.html">How solmaps computes them</a></span><span class="st on">available</span></div>
-      <div class="node planned"><span class="col">Economics</span><span class="name">Delivered cost per kg, fleet and depot cases</span><span class="st">planned</span></div>
-      <div class="node planned"><span class="col">Strategy</span><span class="name">Hubs and chokepoints, build order</span><span class="st">planned</span></div>
-    </div>
-
-    <div class="rrow">
-      <div class="node"><span class="col">Data</span><span class="name">Station siting</span><span class="links"><a href="https://solmaps.deepspacestrategy.org/station-siting.html">Open station siting</a></span><span class="st on">available</span></div>
-      <div class="node"><span class="col">Parameters</span><span class="name">Fuel saved, reach of a station</span><span class="links"><a href="https://solmaps.deepspacestrategy.org/station-siting.html">On the siting page</a></span><span class="st on">available</span></div>
-      <div class="node planned"><span class="col">Economics</span><span class="name">Depot business case</span><span class="st">planned</span></div>
-      <div class="node planned"><span class="col">Strategy</span><span class="name">Which stations first</span><span class="st">planned</span></div>
-    </div>
-
-    <div class="rrow">
-      <div class="node planned"><span class="col">Data</span><span class="name">Machines and autonomy</span><span class="st">planned</span></div>
-      <div class="node planned"><span class="col">Parameters</span><span class="name">Replication and failure rates, closure, light-lag</span><span class="st">planned</span></div>
-      <div class="node planned"><span class="col">Economics</span><span class="name">Machine-first case</span><span class="st">planned</span></div>
-      <div class="node planned"><span class="col">Strategy</span><span class="name">Sequence of settlement</span><span class="st">planned</span></div>
-    </div>
-
-    <div class="rrow">
-      <div class="node planned"><span class="col">Data</span><span class="name">Law and actors</span><span class="st">planned</span></div>
-      <div class="node planned"><span class="col">Parameters</span><span class="name">Title, enforceability, capture</span><span class="st">planned</span></div>
-      <div class="node planned"><span class="col">Economics</span><span class="name">Financing</span><span class="st">planned</span></div>
-      <div class="node planned"><span class="col">Strategy</span><span class="name">Rules for shared infrastructure, peaceful competition</span><span class="st">planned</span></div>
-    </div>
+    <p class="intro">The research is a graph, not a pipeline. Tools and data feed models, models feed strategic questions, and some answers feed back into the models. Click a node to see what feeds it and what it feeds.</p>
+    <div class="glegend" aria-hidden="true"><span><i class="k on"></i>available</span><span><i class="k wip"></i>in progress</span><span><i class="k plan"></i>planned</span><span><i class="k back"></i>feeds back</span></div>
+    <div class="gwrap"><svg id="rgraph" viewBox="0 0 980 560" role="img" aria-label="Research map as a graph; the list below gives the same content"></svg></div>
+    <section class="gdetail" id="gdetail" aria-live="polite"></section>
+    <details class="glist" id="glistbox"><summary>The map as a list</summary><div id="glist"></div></details>
   </div>
+  <script>
+  (() => {
+    const N = [
+      // id, column (0 foundations, 1 models, 2 strategy), name, status, link, what it is
+      ['solmaps', 0, 'solmaps route engine', 'on', 'https://solmaps.deepspacestrategy.org/', 'Δv, flight times and launch windows between any two places.'],
+      ['atlas', 0, 'Resource atlas', 'on', 'https://solmaps.deepspacestrategy.org/atlas.html', 'Where water, metals and other resources are, how good the evidence is, and how deep the gravity well.'],
+      ['siting', 0, 'Station siting', 'on', 'https://solmaps.deepspacestrategy.org/station-siting.html', 'Fuel saved by a station at each place and how far it reaches.'],
+      ['growth', 0, 'Growth map', 'on', 'https://solmaps.deepspacestrategy.org/growth-map.html', 'How reach expands as stations open.'],
+      ['comms', 0, 'Communications and light-lag', 'plan', '', 'Signal delay and link capacity between places; how long an order takes to arrive.'],
+      ['library', 0, 'Literature library', 'on', 'research.html', 'The research literature behind every number.'],
+      ['register', 0, 'Parameter register', 'on', 'parameters.html', 'Every number with its source and how well it is checked.'],
+      ['routes', 1, 'Trade routes', 'wip', 'routes.html', 'Cost per kilogram of propellant at each place, from Earth and from space suppliers.'],
+      ['demand', 1, 'Demand from mission plans', 'wip', '', 'How much propellant missions need at each place and year.'],
+      ['invest', 1, 'Investment and financing', 'wip', '', 'Who builds where and when, and what controlling a place is worth.'],
+      ['law', 1, 'Law and actors', 'plan', '', 'Title, enforceability, who can capture what.'],
+      ['security', 1, 'Security and orbital combat', 'plan', '', 'Engagement geometry, Δv as military capacity, cost of interception, debris on trade routes.'],
+      ['machines', 1, 'Machines and autonomy', 'plan', '', 'Replication and failure rates, closure of supply loops, operation under light-lag.'],
+      ['build', 2, 'Where to build first', 'plan', '', 'Which sites open first.'],
+      ['hubs', 2, 'Hubs and chokepoints', 'plan', '', 'Which places every route depends on, and in which order to build them.'],
+      ['control', 2, 'Control of places', 'plan', '', 'What holding a place is worth and what it takes to hold it.'],
+      ['deter', 2, 'Security of trade routes', 'plan', '', 'Deterrence and protection of the routes the economy runs on.'],
+      ['rules', 2, 'Rules for shared infrastructure', 'plan', '', 'Rules that keep competition peaceful.'],
+      ['settle', 2, 'Sequence of settlement', 'plan', '', 'Machines first or people first, and in which order.'],
+    ];
+    const E = [
+      ['solmaps', 'atlas', 'gravity wells, access'], ['solmaps', 'siting', 'Δv between places'], ['solmaps', 'growth', 'reach'],
+      ['solmaps', 'comms', 'distances'], ['solmaps', 'routes', 'Δv, flight times, windows'], ['solmaps', 'security', 'arrival corridors'],
+      ['atlas', 'siting', 'where a station can stand'], ['atlas', 'routes', 'where a plant can stand'], ['atlas', 'build', 'deposits'],
+      ['siting', 'routes', 'depots'], ['siting', 'hubs', 'fuel saved'], ['growth', 'hubs', 'reach'], ['growth', 'settle', 'reach over time'],
+      ['comms', 'machines', 'light-lag forces autonomy'], ['comms', 'security', 'command and detection'], ['comms', 'hubs', 'relays'],
+      ['library', 'register', 'sources'],
+      ['register', 'routes', 'costs, masses'], ['register', 'demand', 'mission plans'], ['register', 'invest', 'rates, development costs'],
+      ['register', 'security', 'weapon and sensor data'], ['register', 'machines', 'productivity'],
+      ['routes', 'invest', 'margins'], ['routes', 'security', 'cost of military mass at each place'], ['demand', 'invest', 'quantities'],
+      ['law', 'invest', 'title, enforceability'], ['law', 'control', 'claims'], ['law', 'rules', 'existing treaties'],
+      ['machines', 'invest', 'plant productivity'], ['machines', 'settle', 'what machines can do alone'],
+      ['invest', 'build', 'opening dates'], ['invest', 'control', 'value of a place'], ['invest', 'rules', 'who pays for shared sites'],
+      ['security', 'control', 'cost of holding a place'], ['security', 'hubs', 'chokepoints'], ['security', 'deter', 'offence and defence'],
+      ['control', 'invest', 'premium of control', true], ['deter', 'rules', 'stability'],
+    ];
+    const W = 980, NW = 250, NH = 46, GAP = 14, X = [24, 365, 706], TOP = 30;
+    const svg = document.getElementById('rgraph'), ns = 'http://www.w3.org/2000/svg';
+    const pos = {}, byCol = [[], [], []];
+    N.forEach(n => byCol[n[1]].push(n));
+    byCol.forEach((col, c) => {
+      const h = col.length * NH + (col.length - 1) * GAP, y0 = TOP + (byCol[0].length * (NH + GAP) - GAP - h) / 2;
+      col.forEach((n, i) => { pos[n[0]] = {x: X[c], y: y0 + i * (NH + GAP)}; });
+    });
+    const H = TOP + byCol[0].length * (NH + GAP) + 10;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const el = (t, a, p) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+    ['Foundations', 'Models', 'Strategic questions'].forEach((t, c) => { const x = el('text', {x: X[c], y: 16, class: 'ghead'}); x.textContent = t; });
+    const gE = el('g', {}), gN = el('g', {});
+    const paths = E.map(([a, b, lab, back]) => {
+      const A = pos[a], B = pos[b];
+      let d;
+      if (back) {          // feedback: from the right column back to the middle, below the nodes
+        // right column back to the middle one: a shallow arc through the gap under the row
+        d = `M${A.x},${A.y + NH - 10} C${A.x - 34},${A.y + NH + 11} ${B.x + NW + 34},${B.y + NH + 11} ${B.x + NW},${B.y + NH - 10}`;
+      } else if (A.x === B.x) { // same column: arc on the left side
+        const ya = A.y + NH / 2, yb = B.y + NH / 2, bend = 18 + Math.min(Math.abs(yb - ya) / 6, 30);
+        d = `M${A.x},${ya} C${A.x - bend},${ya} ${B.x - bend},${yb} ${B.x},${yb}`;
+      } else {
+        const xa = A.x + NW, ya = A.y + NH / 2, xb = B.x, yb = B.y + NH / 2, mx = (xa + xb) / 2;
+        d = `M${xa},${ya} C${mx},${ya} ${mx},${yb} ${xb},${yb}`;
+      }
+      return el('path', {d, class: 'gedge' + (back ? ' back' : ''), 'marker-end': 'url(#arr)'}, gE);
+    });
+    const defs = el('defs', {});
+    const m = el('marker', {id: 'arr', viewBox: '0 0 8 8', refX: 7, refY: 4, markerWidth: 6, markerHeight: 6, orient: 'auto-start-reverse'}, defs);
+    el('path', {d: 'M0,0 L8,4 L0,8 z', class: 'garrow'}, m);
+    svg.insertBefore(defs, svg.firstChild);
+    const nodes = {};
+    N.forEach(([id, c, name, st]) => {
+      const P = pos[id], g = el('g', {class: 'gnode ' + st, tabindex: 0, role: 'button', 'aria-label': name}, gN);
+      el('rect', {x: P.x, y: P.y, width: NW, height: NH, rx: 6}, g);
+      const t = el('text', {x: P.x + 12, y: P.y + NH / 2 + 5}, g); t.textContent = name;
+      g.addEventListener('click', () => pick(id));
+      g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(id); } });
+      nodes[id] = g;
+    });
+    const name = id => N.find(n => n[0] === id)[2];
+    const ST = {on: 'available', wip: 'in progress', plan: 'planned'};
+    const io = id => ({ins: E.filter(e => e[1] === id), outs: E.filter(e => e[0] === id)});
+    function pick(id) {
+      const {ins, outs} = io(id), near = new Set([id, ...ins.map(e => e[0]), ...outs.map(e => e[1])]);
+      svg.classList.add('focus');
+      Object.entries(nodes).forEach(([k, g]) => g.classList.toggle('lit', near.has(k)));
+      E.forEach((e, i) => paths[i].classList.toggle('lit', e[0] === id || e[1] === id));
+      const n = N.find(x => x[0] === id);
+      document.getElementById('gdetail').innerHTML = `<h3>${n[2]} <span class="gst ${n[3]}">${ST[n[3]]}</span></h3><p>${n[5]}</p>`
+        + (n[4] ? `<p><a href="${n[4]}">Open</a></p>` : '')
+        + `<dl><dt>Takes from</dt><dd>${ins.length ? ins.map(e => `${name(e[0])} <span class="gl">(${e[2]})</span>`).join('; ') : '–'}</dd>`
+        + `<dt>Feeds</dt><dd>${outs.length ? outs.map(e => `${name(e[1])} <span class="gl">(${e[2]})</span>`).join('; ') : '–'}</dd></dl>`;
+    }
+    document.getElementById('glist').innerHTML = ['Foundations', 'Models', 'Strategic questions'].map((t, c) =>
+      `<h3>${t}</h3><ul>` + byCol[c].map(n => { const {ins, outs} = io(n[0]);
+        return `<li><b>${n[4] ? `<a href="${n[4]}">${n[2]}</a>` : n[2]}</b> <span class="gst ${n[3]}">${ST[n[3]]}</span>. ${n[5]}`
+          + (ins.length ? ` <span class="gl">Takes from: ${ins.map(e => name(e[0])).join(', ')}.</span>` : '')
+          + (outs.length ? ` <span class="gl">Feeds: ${outs.map(e => name(e[1])).join(', ')}.</span>` : '') + '</li>'; }).join('') + '</ul>').join('');
+    if (window.matchMedia('(max-width: 720px)').matches) document.getElementById('glistbox').open = true;
+    document.getElementById('gdetail').innerHTML = '<p class="gl">Click a node to see what it takes from and what it feeds.</p>';
+  })();
+  </script>
 
   <h2>Method</h2>
   <p>The maps and route tools run on <a href="https://solmaps.deepspacestrategy.org/">solmaps</a>, our open-source engine. <a href="https://solmaps.deepspacestrategy.org/how-it-works.html">How solmaps works</a> gives an overview; the <a href="https://solmaps.deepspacestrategy.org/technical.html">technical documentation</a> gives the formulas and references.</p>
