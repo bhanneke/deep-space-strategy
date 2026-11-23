@@ -1,0 +1,108 @@
+<title>Trade routes · Deep Space Strategy</title>
+<meta name="description" content="Work in progress: what a kilogram of rocket propellant costs at five places between Earth, the Moon and Mars, brought from Earth or made in space, 2030 to 2050. Every input cites a source; challenges welcome.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="page.css">
+<style>
+main{max-width:1040px}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;align-items:baseline}
+.nav .brand{font-family:var(--f-display);font-weight:700;font-size:20px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);text-decoration:none;margin-right:auto}
+.nav a:not(.brand){color:var(--dim);text-decoration:none}
+.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.wip{border:2px solid var(--sun);border-radius:8px;padding:16px 20px;background:var(--deck);display:flex;flex-direction:column;gap:8px}
+.wip strong{font-family:var(--f-display);font-size:26px;letter-spacing:.05em;text-transform:uppercase;color:var(--sun);line-height:1.1}
+.wip p{margin:0}
+.wip .cta{display:inline-block;margin-top:4px;padding:7px 14px;border:1px solid var(--sun);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:500}
+.wip .cta:hover{background:var(--void)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg span{font-size:12.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+.seg button{font:inherit;font-size:13.5px;background:transparent;border:1px solid var(--rule);border-radius:6px;color:var(--dim);padding:4px 11px;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--sun);color:var(--ink)}
+.seg button:focus-visible{outline:2px solid var(--link);outline-offset:1px}
+main>*{min-width:0;max-width:100%}
+.tablewrap{max-width:100%;overflow-x:auto;border:1px solid var(--rule);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--dim);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.sub{display:block;color:var(--dim);font-size:12.5px}
+.win{color:var(--sun);font-weight:600}
+details.sup summary{cursor:pointer;color:var(--dim);font-size:13px}
+details.sup ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+.foot{color:var(--dim);font-size:13.5px}
+code{font-family:var(--f-mono);font-size:12.5px}
+</style>
+<main>
+  <nav class="nav"><a class="brand" href="index.html">Deep Space Strategy</a><a href="index.html">Home</a><a href="library.html">Library</a><a href="research.html">Research</a><a href="parameters.html">Parameters</a><a href="routes.html" aria-current="page">Routes</a><a href="https://solmaps.deepspacestrategy.org/">Maps</a><a href="https://github.com/bhanneke/deep-space-strategy">GitHub</a></nav>
+
+  <section class="wip" aria-label="Work in progress">
+    <strong>Work in progress</strong>
+    <p>These numbers come from a first model and will change. Two internal checks have re-derived them by hand and corrected the model twice; nobody outside the project has reviewed them yet.</p>
+    <p>Please challenge them. Tell us which assumption looks wrong, which source we missed, which route or delivery method we left out, or where the physics is off. Every input on this page links to its row in the <a href="parameters.html">parameter register</a>.</p>
+    <p><a class="cta" href="https://github.com/bhanneke/deep-space-strategy/issues/new?title=Trade%20routes%3A%20" rel="noopener">Challenge an assumption on GitHub</a></p>
+  </section>
+
+  <h1>Trade routes</h1>
+  <p class="lede">A ship that needs rocket propellant beyond low Earth orbit can get it from Earth or from a plant in space: on the Moon, on Mars, on Phobos or on an asteroid. For five places, this page compares what a kilogram costs from each, in 2030, 2040 and 2050.</p>
+
+  <div class="controls">
+    <div class="seg" id="scen"><span>Inputs</span></div>
+    <div class="seg" id="year"><span>Year</span></div>
+  </div>
+  <p class="foot" id="ctx"></p>
+  <div class="tablewrap"><table id="tab"><thead><tr><th>Place</th><th>From Earth<span class="sub">cheapest way</span></th><th>Plant at the place<span class="sub">where one can stand</span></th><th>Cheapest space supplier<span class="sub">delivered</span></th><th>Cheapest</th></tr></thead><tbody></tbody></table></div>
+  <p class="foot">US dollars per kilogram delivered at the place. "Low end" sets every input to its lowest sourced value, "high end" to its highest; the truth can mix them.</p>
+
+  <h2>How the numbers come about</h2>
+  <p><b>Places and paths.</b> Low Earth orbit (LEO), Earth–Moon L1 (the balance point between Earth's and the Moon's gravity), low lunar orbit, the lunar surface, low Mars orbit and the Mars surface. Δv (delta-v, the change of speed a ship must make, in km/s) for every leg comes from <a href="https://solmaps.deepspacestrategy.org/">solmaps</a>, our open route engine. Transfers take at most a year; a ship that misses a launch window ships in the previous one and holds the cargo.</p>
+  <p><b>The ship.</b> A Starship-class ship: 100 t dry, 1,600 t of propellant, 100 t of cargo. Propellant per leg follows the rocket equation. Ships flying home to Earth enter the atmosphere and land.</p>
+  <p><b>From Earth.</b> Launch to LEO costs what the ship itself costs to fly there: flight cost plus a share of the vehicle's price per trip, divided by the cargo. The price starts near $200/kg and falls toward a floor. The page shows the cheapest of five ways to bring propellant from Earth: the buyer's own ship filling its tank in LEO and carrying the propellant; a tanker that flies home or stays; a cargo ship that flies home or stays. Earth deliveries use Earth propellant only.</p>
+  <p><b>From space.</b> A plant's propellant cost covers the plant (fabrication cost plus the cost of bringing the plant from Earth), paid off over ten years at the cost of capital, plus 5 % of its price a year for operations, divided by what the plant makes per kilogram of its own mass each year. Transport adds propellant, flight cost and wear on the ship; a ship flying in space carries only the ship's share of the vehicle's price, an assumption we set at 30 % by dry mass because nobody publishes a ship-only price.</p>
+  <p><b>Not in these numbers.</b> Developing a site before its first plant (about $3 billion for a lunar propellant plant, <a href="parameters.html#P0948"><code>P0948</code></a>), demand, and who would finance what. We are working on those parts and do not publish them yet.</p>
+
+  <h2>Inputs</h2>
+  <div class="tablewrap"><table id="inputs"><thead><tr><th>Input</th><th class="num">Low end</th><th class="num">Base</th><th class="num">High end</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+  <p class="foot">Download the numbers as <a href="routes.json">routes.json</a>. Model version <span id="ver"></span>.</p>
+</main>
+<script>
+(async () => {
+  const D = await (await fetch('routes.json')).json();
+  const NAMES = {eml1: 'Earth–Moon L1', moon: 'Low lunar orbit', moon_surface: 'Lunar surface', mars: 'Low Mars orbit', mars_surface: 'Mars surface',
+                 phobos: 'Phobos', '101955': 'asteroid Bennu', '162173': 'asteroid Ryugu', ceres: 'Ceres'};
+  const SC = {low: 'Low end', base: 'Base', high: 'High end'};
+  const st = {scen: 'base', year: String(D.years[0])};
+  const $ = id => document.getElementById(id);
+  const usd = v => v == null ? '–' : '$' + Math.round(v).toLocaleString('en');
+  const seg = (el, items, key) => items.forEach(([v, l]) => {
+    const b = document.createElement('button'); b.textContent = l; b.dataset.v = v;
+    b.onclick = () => { st[key] = v; draw(); }; el.appendChild(b);
+  });
+  seg($('scen'), Object.entries(SC), 'scen');
+  seg($('year'), D.years.map(y => [String(y), String(y)]), 'year');
+  function draw() {
+    for (const k of ['scen', 'year']) $(k).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === st[k])));
+    const Y = D.scenarios[st.scen].years[st.year];
+    $('ctx').textContent = `Launch to LEO in ${st.year}: ${usd(Y.launch_leo)}/kg.`;
+    $('tab').querySelector('tbody').innerHTML = D.places.map(j => {
+      const P = Y.places[j], s = P.suppliers[0];
+      const opts = [['Earth', P.earth], ['plant at the place', P.local], [s ? NAMES[s.source] || s.source : null, s ? s.delivered : null]].filter(o => o[1] != null);
+      const best = opts.reduce((a, b) => b[1] < a[1] ? b : a, opts[0]);
+      const cell = (v, isBest) => `<td class="num${isBest ? ' win' : ''}">${usd(v)}</td>`;
+      const list = P.suppliers.length ? `<details class="sup"><summary>all ${P.suppliers.length} space suppliers</summary><ul>${P.suppliers.map(x => `<li>${NAMES[x.source] || x.source}: ${usd(x.delivered)}${x.tanker ? ' (tanker)' : ''}, ${x.days} days</li>`).join('')}</ul></details>` : '';
+      return `<tr><td>${NAMES[j]}</td>${cell(P.earth, best[1] === P.earth)}${cell(P.local, P.local != null && best[1] === P.local)}<td class="num${s && best[1] === s.delivered ? ' win' : ''}">${s ? usd(s.delivered) + `<span class="sub">from ${NAMES[s.source] || s.source}</span>` : '–'}${list}</td><td>${best[0] === 'Earth' ? 'Earth: ' + P.earth_mode : best[0]}</td></tr>`;
+    }).join('');
+  }
+  const I = D.scenarios;
+  const link = src => String(src).replace(/(P\d{4})/g, '<a href="parameters.html#$1"><code>$1</code></a>');
+  $('inputs').querySelector('tbody').innerHTML = Object.keys(I.base.inputs).map(k => {
+    const v = s => { const x = I[s].inputs[k][0]; return typeof x === 'number' && x < 1 ? Math.round(x * 100) + '%' : Number(x).toLocaleString('en'); };
+    const srcs = [...new Set(['low', 'base', 'high'].map(s => I[s].inputs[k][1]))].join('; ');
+    return `<tr><td>${k}</td><td class="num">${v('low')}</td><td class="num">${v('base')}</td><td class="num">${v('high')}</td><td>${link(srcs)}</td></tr>`;
+  }).join('');
+  $('ver').textContent = `${D.model_commit}, ${D.generated}`;
+  draw();
+})();
+</script>

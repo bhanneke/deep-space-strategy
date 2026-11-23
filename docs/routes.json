@@ -1,0 +1,1566 @@
+{
+ "generated": "2026-11-23",
+ "model_commit": "5e92f1b",
+ "places": [
+  "eml1",
+  "moon",
+  "moon_surface",
+  "mars",
+  "mars_surface"
+ ],
+ "years": [
+  2030,
+  2040,
+  2050
+ ],
+ "scenarios": {
+  "low": {
+   "years": {
+    "2030": {
+     "launch_leo": 35,
+     "places": {
+      "eml1": {
+       "earth": 98,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "moon_surface",
+         "delivered": 187,
+         "tanker": true,
+         "days": 5
+        },
+        {
+         "source": "101955",
+         "delivered": 215,
+         "tanker": true,
+         "days": 729
+        },
+        {
+         "source": "162173",
+         "delivered": 232,
+         "tanker": true,
+         "days": 701
+        },
+        {
+         "source": "phobos",
+         "delivered": 294,
+         "tanker": true,
+         "days": 348
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 1016,
+         "tanker": false,
+         "days": 354
+        }
+       ]
+      },
+      "moon": {
+       "earth": 103,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "moon_surface",
+         "delivered": 142,
+         "tanker": true,
+         "days": 1
+        },
+        {
+         "source": "101955",
+         "delivered": 298,
+         "tanker": true,
+         "days": 733
+        },
+        {
+         "source": "162173",
+         "delivered": 334,
+         "tanker": true,
+         "days": 705
+        },
+        {
+         "source": "phobos",
+         "delivered": 461,
+         "tanker": true,
+         "days": 352
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 1292,
+         "tanker": false,
+         "days": 366
+        }
+       ]
+      },
+      "moon_surface": {
+       "earth": 182,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": 73,
+       "suppliers": [
+        {
+         "source": "162173",
+         "delivered": 784,
+         "tanker": false,
+         "days": 702
+        },
+        {
+         "source": "101955",
+         "delivered": 816,
+         "tanker": false,
+         "days": 730
+        },
+        {
+         "source": "phobos",
+         "delivered": 837,
+         "tanker": false,
+         "days": 362
+        }
+       ]
+      },
+      "mars": {
+       "earth": 204,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 108,
+         "tanker": true,
+         "days": 0
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 261,
+         "tanker": true,
+         "days": 1
+        },
+        {
+         "source": "101955",
+         "delivered": 942,
+         "tanker": false,
+         "days": 1012
+        },
+        {
+         "source": "162173",
+         "delivered": 969,
+         "tanker": false,
+         "days": 984
+        },
+        {
+         "source": "moon_surface",
+         "delivered": 1102,
+         "tanker": false,
+         "days": 284
+        }
+       ]
+      },
+      "mars_surface": {
+       "earth": 115,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": 72,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 128,
+         "tanker": true,
+         "days": 1
+        },
+        {
+         "source": "101955",
+         "delivered": 1299,
+         "tanker": false,
+         "days": 1013
+        },
+        {
+         "source": "162173",
+         "delivered": 2932,
+         "tanker": false,
+         "days": 985
+        }
+       ]
+      }
+     }
+    },
+    "2040": {
+     "launch_leo": 32,
+     "places": {
+      "eml1": {
+       "earth": 92,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "moon_surface",
+         "delivered": 186,
+         "tanker": true,
+         "days": 5
+        },
+        {
+         "source": "phobos",
+         "delivered": 280,
+         "tanker": true,
+         "days": 650
+        },
+        {
+         "source": "101955",
+         "delivered": 1021,
+         "tanker": false,
+         "days": 347
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 1035,
+         "tanker": false,
+         "days": 651
+        },
+        {
+         "source": "162173",
+         "delivered": 1143,
+         "tanker": false,
+         "days": 632
+        }
+       ]
+      },
+      "moon": {
+       "earth": 96,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "moon_surface",
+         "delivered": 142,
+         "tanker": true,
+         "days": 1
+        },
+        {
+         "source": "phobos",
+         "delivered": 369,
+         "tanker": true,
+         "days": 650
+        },
+        {
+         "source": "101955",
+         "delivered": 1041,
+         "tanker": false,
+         "days": 351
+        },
+        {
+         "source": "162173",
+         "delivered": 1135,
+         "tanker": false,
+         "days": 636
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 1169,
+         "tanker": false,
+         "days": 651
+        }
+       ]
+      },
+      "moon_surface": {
+       "earth": 169,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": 73,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 748,
+         "tanker": false,
+         "days": 651
+        },
+        {
+         "source": "162173",
+         "delivered": 1577,
+         "tanker": false,
+         "days": 633
+        },
+        {
+         "source": "101955",
+         "delivered": 1627,
+         "tanker": false,
+         "days": 348
+        }
+       ]
+      },
+      "mars": {
+       "earth": 184,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 107,
+         "tanker": true,
+         "days": 0
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 261,
+         "tanker": true,
+         "days": 1
+        },
+        {
+         "source": "moon_surface",
+         "delivered": 1011,
+         "tanker": false,
+         "days": 706
+        },
+        {
+         "source": "162173",
+         "delivered": 1077,
+         "tanker": false,
+         "days": 304
+        },
+        {
+         "source": "101955",
+         "delivered": 1611,
+         "tanker": false,
+         "days": 1051
+        }
+       ]
+      },
+      "mars_surface": {
+       "earth": 120,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": 72,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 128,
+         "tanker": true,
+         "days": 1
+        },
+        {
+         "source": "162173",
+         "delivered": 1246,
+         "tanker": false,
+         "days": 302
+        },
+        {
+         "source": "101955",
+         "delivered": 2858,
+         "tanker": false,
+         "days": 1052
+        }
+       ]
+      }
+     }
+    },
+    "2050": {
+     "launch_leo": 31,
+     "places": {
+      "eml1": {
+       "earth": 88,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "moon_surface",
+         "delivered": 186,
+         "tanker": true,
+         "days": 5
+        },
+        {
+         "source": "162173",
+         "delivered": 207,
+         "tanker": true,
+         "days": 730
+        },
+        {
+         "source": "phobos",
+         "delivered": 226,
+         "tanker": true,
+         "days": 211
+        },
+        {
+         "source": "101955",
+         "delivered": 715,
+         "tanker": false,
+         "days": 624
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 855,
+         "tanker": false,
+         "days": 213
+        }
+       ]
+      },
+      "moon": {
+       "earth": 92,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "moon_surface",
+         "delivered": 141,
+         "tanker": true,
+         "days": 1
+        },
+        {
+         "source": "162173",
+         "delivered": 286,
+         "tanker": true,
+         "days": 734
+        },
+        {
+         "source": "phobos",
+         "delivered": 290,
+         "tanker": true,
+         "days": 212
+        },
+        {
+         "source": "101955",
+         "delivered": 747,
+         "tanker": false,
+         "days": 628
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 980,
+         "tanker": false,
+         "days": 214
+        }
+       ]
+      },
+      "moon_surface": {
+       "earth": 163,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": 73,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 629,
+         "tanker": false,
+         "days": 213
+        },
+        {
+         "source": "162173",
+         "delivered": 675,
+         "tanker": false,
+         "days": 365
+        },
+        {
+         "source": "101955",
+         "delivered": 1183,
+         "tanker": false,
+         "days": 625
+        }
+       ]
+      },
+      "mars": {
+       "earth": 158,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 107,
+         "tanker": true,
+         "days": 0
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 260,
+         "tanker": true,
+         "days": 1
+        },
+        {
+         "source": "162173",
+         "delivered": 702,
+         "tanker": false,
+         "days": 730
+        },
+        {
+         "source": "moon_surface",
+         "delivered": 813,
+         "tanker": false,
+         "days": 206
+        },
+        {
+         "source": "101955",
+         "delivered": 859,
+         "tanker": false,
+         "days": 294
+        }
+       ]
+      },
+      "mars_surface": {
+       "earth": 99,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": 72,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 127,
+         "tanker": true,
+         "days": 1
+        },
+        {
+         "source": "162173",
+         "delivered": 1144,
+         "tanker": false,
+         "days": 731
+        },
+        {
+         "source": "101955",
+         "delivered": 1243,
+         "tanker": false,
+         "days": 293
+        }
+       ]
+      }
+     }
+    }
+   },
+   "inputs": {
+    "Launch to LEO, 2025 start (USD/kg)": [
+     37,
+     "P1104, P1097/P1100, P1102, P0407 (own ship cost)"
+    ],
+    "Launch floor (USD/kg)": [
+     30,
+     "P0213"
+    ],
+    "Ship dry mass (t)": [
+     85,
+     "P1092"
+    ],
+    "Ship tank (t)": [
+     1600,
+     "P0409"
+    ],
+    "Ship payload (t)": [
+     100,
+     "P0407"
+    ],
+    "Ship share of the stack price": [
+     0.3,
+     "assumption: by dry mass (P1091, P1093, P1094)"
+    ],
+    "Plant productivity (kg per kg of plant per year)": [
+     62.5,
+     "P0846"
+    ],
+    "Plant fabrication (USD per kg of plant)": [
+     22700,
+     "P0834"
+    ],
+    "Cost of capital": [
+     0.076,
+     "P0304"
+    ]
+   }
+  },
+  "base": {
+   "years": {
+    "2030": {
+     "launch_leo": 176,
+     "places": {
+      "eml1": {
+       "earth": 499,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "moon_surface",
+         "delivered": 1191,
+         "tanker": true,
+         "days": 5
+        },
+        {
+         "source": "101955",
+         "delivered": 1434,
+         "tanker": true,
+         "days": 729
+        },
+        {
+         "source": "162173",
+         "delivered": 1576,
+         "tanker": true,
+         "days": 701
+        },
+        {
+         "source": "phobos",
+         "delivered": 2019,
+         "tanker": true,
+         "days": 348
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 6868,
+         "tanker": false,
+         "days": 354
+        }
+       ]
+      },
+      "moon": {
+       "earth": 521,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "moon_surface",
+         "delivered": 888,
+         "tanker": true,
+         "days": 1
+        },
+        {
+         "source": "101955",
+         "delivered": 2059,
+         "tanker": true,
+         "days": 733
+        },
+        {
+         "source": "162173",
+         "delivered": 2377,
+         "tanker": true,
+         "days": 705
+        },
+        {
+         "source": "phobos",
+         "delivered": 3303,
+         "tanker": false,
+         "days": 352
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 8759,
+         "tanker": false,
+         "days": 366
+        }
+       ]
+      },
+      "moon_surface": {
+       "earth": 923,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": 446,
+       "suppliers": [
+        {
+         "source": "162173",
+         "delivered": 5082,
+         "tanker": false,
+         "days": 702
+        },
+        {
+         "source": "101955",
+         "delivered": 5316,
+         "tanker": false,
+         "days": 730
+        },
+        {
+         "source": "phobos",
+         "delivered": 5340,
+         "tanker": false,
+         "days": 362
+        }
+       ]
+      },
+      "mars": {
+       "earth": 1058,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 668,
+         "tanker": true,
+         "days": 0
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 1643,
+         "tanker": true,
+         "days": 1
+        },
+        {
+         "source": "101955",
+         "delivered": 6130,
+         "tanker": false,
+         "days": 1012
+        },
+        {
+         "source": "162173",
+         "delivered": 6312,
+         "tanker": false,
+         "days": 984
+        },
+        {
+         "source": "moon_surface",
+         "delivered": 7060,
+         "tanker": false,
+         "days": 284
+        }
+       ]
+      },
+      "mars_surface": {
+       "earth": 620,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": 439,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 888,
+         "tanker": true,
+         "days": 1
+        },
+        {
+         "source": "101955",
+         "delivered": 9682,
+         "tanker": false,
+         "days": 1013
+        },
+        {
+         "source": "162173",
+         "delivered": 22433,
+         "tanker": false,
+         "days": 985
+        }
+       ]
+      }
+     }
+    },
+    "2040": {
+     "launch_leo": 148,
+     "places": {
+      "eml1": {
+       "earth": 418,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "moon_surface",
+         "delivered": 1181,
+         "tanker": true,
+         "days": 5
+        },
+        {
+         "source": "phobos",
+         "delivered": 1895,
+         "tanker": true,
+         "days": 650
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 6435,
+         "tanker": false,
+         "days": 651
+        },
+        {
+         "source": "101955",
+         "delivered": 6606,
+         "tanker": false,
+         "days": 347
+        }
+       ]
+      },
+      "moon": {
+       "earth": 436,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "moon_surface",
+         "delivered": 880,
+         "tanker": true,
+         "days": 1
+        },
+        {
+         "source": "phobos",
+         "delivered": 2614,
+         "tanker": true,
+         "days": 650
+        },
+        {
+         "source": "101955",
+         "delivered": 6700,
+         "tanker": false,
+         "days": 351
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 7215,
+         "tanker": false,
+         "days": 651
+        }
+       ]
+      },
+      "moon_surface": {
+       "earth": 773,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": 442,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 4629,
+         "tanker": false,
+         "days": 651
+        },
+        {
+         "source": "101955",
+         "delivered": 10438,
+         "tanker": false,
+         "days": 348
+        }
+       ]
+      },
+      "mars": {
+       "earth": 879,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 661,
+         "tanker": true,
+         "days": 0
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 1639,
+         "tanker": true,
+         "days": 1
+        },
+        {
+         "source": "moon_surface",
+         "delivered": 5942,
+         "tanker": false,
+         "days": 706
+        },
+        {
+         "source": "101955",
+         "delivered": 10459,
+         "tanker": false,
+         "days": 1051
+        }
+       ]
+      },
+      "mars_surface": {
+       "earth": 597,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": 439,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 878,
+         "tanker": true,
+         "days": 1
+        },
+        {
+         "source": "101955",
+         "delivered": 19296,
+         "tanker": false,
+         "days": 1052
+        }
+       ]
+      }
+     }
+    },
+    "2050": {
+     "launch_leo": 133,
+     "places": {
+      "eml1": {
+       "earth": 377,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "moon_surface",
+         "delivered": 1176,
+         "tanker": true,
+         "days": 5
+        },
+        {
+         "source": "162173",
+         "delivered": 1370,
+         "tanker": true,
+         "days": 730
+        },
+        {
+         "source": "phobos",
+         "delivered": 1467,
+         "tanker": true,
+         "days": 211
+        },
+        {
+         "source": "101955",
+         "delivered": 4546,
+         "tanker": false,
+         "days": 624
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 4744,
+         "tanker": false,
+         "days": 213
+        }
+       ]
+      },
+      "moon": {
+       "earth": 394,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "moon_surface",
+         "delivered": 876,
+         "tanker": true,
+         "days": 1
+        },
+        {
+         "source": "phobos",
+         "delivered": 1938,
+         "tanker": true,
+         "days": 212
+        },
+        {
+         "source": "162173",
+         "delivered": 1955,
+         "tanker": true,
+         "days": 734
+        },
+        {
+         "source": "101955",
+         "delivered": 4701,
+         "tanker": false,
+         "days": 628
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 5346,
+         "tanker": false,
+         "days": 214
+        }
+       ]
+      },
+      "moon_surface": {
+       "earth": 698,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": 441,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 3678,
+         "tanker": false,
+         "days": 213
+        },
+        {
+         "source": "162173",
+         "delivered": 3962,
+         "tanker": false,
+         "days": 365
+        },
+        {
+         "source": "101955",
+         "delivered": 7265,
+         "tanker": false,
+         "days": 625
+        }
+       ]
+      },
+      "mars": {
+       "earth": 683,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 655,
+         "tanker": true,
+         "days": 0
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 1626,
+         "tanker": true,
+         "days": 1
+        },
+        {
+         "source": "moon_surface",
+         "delivered": 4265,
+         "tanker": false,
+         "days": 206
+        },
+        {
+         "source": "162173",
+         "delivered": 4419,
+         "tanker": false,
+         "days": 935
+        },
+        {
+         "source": "101955",
+         "delivered": 5388,
+         "tanker": false,
+         "days": 294
+        }
+       ]
+      },
+      "mars_surface": {
+       "earth": 444,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": 435,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 870,
+         "tanker": true,
+         "days": 1
+        },
+        {
+         "source": "162173",
+         "delivered": 6739,
+         "tanker": false,
+         "days": 731
+        },
+        {
+         "source": "101955",
+         "delivered": 7239,
+         "tanker": false,
+         "days": 293
+        }
+       ]
+      }
+     }
+    }
+   },
+   "inputs": {
+    "Launch to LEO, 2025 start (USD/kg)": [
+     200,
+     "P1104, P1097/P1100, P1102, P0407 (own ship cost)"
+    ],
+    "Launch floor (USD/kg)": [
+     119,
+     "P0217"
+    ],
+    "Ship dry mass (t)": [
+     100,
+     "P1091"
+    ],
+    "Ship tank (t)": [
+     1600,
+     "P0409"
+    ],
+    "Ship payload (t)": [
+     100,
+     "P0407"
+    ],
+    "Ship share of the stack price": [
+     0.3,
+     "assumption: by dry mass (P1091, P1093, P1094)"
+    ],
+    "Plant productivity (kg per kg of plant per year)": [
+     20,
+     "P0878"
+    ],
+    "Plant fabrication (USD per kg of plant)": [
+     40000,
+     "P0345"
+    ],
+    "Cost of capital": [
+     0.1,
+     "P0314"
+    ]
+   }
+  },
+  "high": {
+   "years": {
+    "2030": {
+     "launch_leo": 764,
+     "places": {
+      "eml1": {
+       "earth": 2165,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "moon_surface",
+         "delivered": 23580,
+         "tanker": false,
+         "days": 5
+        },
+        {
+         "source": "101955",
+         "delivered": 40033,
+         "tanker": false,
+         "days": 729
+        },
+        {
+         "source": "phobos",
+         "delivered": 45287,
+         "tanker": false,
+         "days": 348
+        },
+        {
+         "source": "162173",
+         "delivered": 49937,
+         "tanker": false,
+         "days": 701
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 64431,
+         "tanker": false,
+         "days": 354
+        }
+       ]
+      },
+      "moon": {
+       "earth": 2262,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "moon_surface",
+         "delivered": 21681,
+         "tanker": false,
+         "days": 1
+        },
+        {
+         "source": "101955",
+         "delivered": 42944,
+         "tanker": false,
+         "days": 733
+        },
+        {
+         "source": "phobos",
+         "delivered": 47028,
+         "tanker": false,
+         "days": 352
+        },
+        {
+         "source": "162173",
+         "delivered": 52602,
+         "tanker": false,
+         "days": 705
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 77423,
+         "tanker": false,
+         "days": 366
+        }
+       ]
+      },
+      "moon_surface": {
+       "earth": 4009,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": 11581,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 70040,
+         "tanker": false,
+         "days": 362
+        },
+        {
+         "source": "101955",
+         "delivered": 71870,
+         "tanker": false,
+         "days": 730
+        },
+        {
+         "source": "162173",
+         "delivered": 78009,
+         "tanker": false,
+         "days": 702
+        }
+       ]
+      },
+      "mars": {
+       "earth": 5020,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 18266,
+         "tanker": true,
+         "days": 0
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 30575,
+         "tanker": false,
+         "days": 1
+        },
+        {
+         "source": "moon_surface",
+         "delivered": 62853,
+         "tanker": false,
+         "days": 284
+        },
+        {
+         "source": "101955",
+         "delivered": 76084,
+         "tanker": false,
+         "days": 1012
+        },
+        {
+         "source": "162173",
+         "delivered": 86773,
+         "tanker": false,
+         "days": 984
+        }
+       ]
+      },
+      "mars_surface": {
+       "earth": 3225,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": 11235,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 31388,
+         "tanker": false,
+         "days": 1
+        },
+        {
+         "source": "101955",
+         "delivered": 123423,
+         "tanker": false,
+         "days": 1013
+        }
+       ]
+      }
+     }
+    },
+    "2040": {
+     "launch_leo": 600,
+     "places": {
+      "eml1": {
+       "earth": 1700,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "moon_surface",
+         "delivered": 20681,
+         "tanker": false,
+         "days": 5
+        },
+        {
+         "source": "phobos",
+         "delivered": 45272,
+         "tanker": false,
+         "days": 650
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 71780,
+         "tanker": false,
+         "days": 651
+        },
+        {
+         "source": "101955",
+         "delivered": 103941,
+         "tanker": false,
+         "days": 347
+        }
+       ]
+      },
+      "moon": {
+       "earth": 1777,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "moon_surface",
+         "delivered": 19185,
+         "tanker": false,
+         "days": 1
+        },
+        {
+         "source": "phobos",
+         "delivered": 47419,
+         "tanker": false,
+         "days": 654
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 77853,
+         "tanker": false,
+         "days": 651
+        },
+        {
+         "source": "101955",
+         "delivered": 104555,
+         "tanker": false,
+         "days": 351
+        }
+       ]
+      },
+      "moon_surface": {
+       "earth": 3148,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": 11252,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 62320,
+         "tanker": false,
+         "days": 651
+        }
+       ]
+      },
+      "mars": {
+       "earth": 4479,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 17791,
+         "tanker": true,
+         "days": 0
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 30888,
+         "tanker": false,
+         "days": 1
+        },
+        {
+         "source": "moon_surface",
+         "delivered": 62253,
+         "tanker": false,
+         "days": 706
+        },
+        {
+         "source": "101955",
+         "delivered": 178806,
+         "tanker": false,
+         "days": 1051
+        }
+       ]
+      },
+      "mars_surface": {
+       "earth": 3331,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": 11278,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 30127,
+         "tanker": false,
+         "days": 1
+        },
+        {
+         "source": "101955",
+         "delivered": 287109,
+         "tanker": false,
+         "days": 1052
+        }
+       ]
+      }
+     }
+    },
+    "2050": {
+     "launch_leo": 518,
+     "places": {
+      "eml1": {
+       "earth": 1468,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "moon_surface",
+         "delivered": 19231,
+         "tanker": false,
+         "days": 5
+        },
+        {
+         "source": "phobos",
+         "delivered": 25862,
+         "tanker": false,
+         "days": 211
+        },
+        {
+         "source": "162173",
+         "delivered": 31362,
+         "tanker": false,
+         "days": 730
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 37778,
+         "tanker": false,
+         "days": 213
+        },
+        {
+         "source": "101955",
+         "delivered": 70160,
+         "tanker": false,
+         "days": 624
+        }
+       ]
+      },
+      "moon": {
+       "earth": 1534,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "moon_surface",
+         "delivered": 17937,
+         "tanker": false,
+         "days": 1
+        },
+        {
+         "source": "phobos",
+         "delivered": 27276,
+         "tanker": false,
+         "days": 215
+        },
+        {
+         "source": "162173",
+         "delivered": 33347,
+         "tanker": false,
+         "days": 734
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 41196,
+         "tanker": false,
+         "days": 214
+        },
+        {
+         "source": "101955",
+         "delivered": 71169,
+         "tanker": false,
+         "days": 628
+        }
+       ]
+      },
+      "moon_surface": {
+       "earth": 2718,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": 11087,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 36046,
+         "tanker": false,
+         "days": 213
+        },
+        {
+         "source": "162173",
+         "delivered": 39860,
+         "tanker": false,
+         "days": 365
+        },
+        {
+         "source": "101955",
+         "delivered": 97703,
+         "tanker": false,
+         "days": 625
+        }
+       ]
+      },
+      "mars": {
+       "earth": 2835,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": null,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 15544,
+         "tanker": false,
+         "days": 0
+        },
+        {
+         "source": "mars_surface",
+         "delivered": 22777,
+         "tanker": false,
+         "days": 1
+        },
+        {
+         "source": "moon_surface",
+         "delivered": 36487,
+         "tanker": false,
+         "days": 206
+        },
+        {
+         "source": "162173",
+         "delivered": 50438,
+         "tanker": false,
+         "days": 935
+        },
+        {
+         "source": "101955",
+         "delivered": 60339,
+         "tanker": false,
+         "days": 294
+        }
+       ]
+      },
+      "mars_surface": {
+       "earth": 2019,
+       "earth_mode": "the buyer's own ship carries it from LEO",
+       "local": 10788,
+       "suppliers": [
+        {
+         "source": "phobos",
+         "delivered": 22592,
+         "tanker": false,
+         "days": 1
+        },
+        {
+         "source": "162173",
+         "delivered": 69572,
+         "tanker": false,
+         "days": 731
+        },
+        {
+         "source": "101955",
+         "delivered": 75040,
+         "tanker": false,
+         "days": 293
+        }
+       ]
+      }
+     }
+    }
+   },
+   "inputs": {
+    "Launch to LEO, 2025 start (USD/kg)": [
+     900,
+     "P1104, P1097/P1100, P1102, P0407 (own ship cost)"
+    ],
+    "Launch floor (USD/kg)": [
+     436,
+     "P0218"
+    ],
+    "Ship dry mass (t)": [
+     150,
+     "assumption"
+    ],
+    "Ship tank (t)": [
+     1600,
+     "P0409"
+    ],
+    "Ship payload (t)": [
+     100,
+     "P0407"
+    ],
+    "Ship share of the stack price": [
+     0.3,
+     "assumption: by dry mass (P1091, P1093, P1094)"
+    ],
+    "Plant productivity (kg per kg of plant per year)": [
+     1.83,
+     "P0860"
+    ],
+    "Plant fabrication (USD per kg of plant)": [
+     60800,
+     "P0848"
+    ],
+    "Cost of capital": [
+     0.217,
+     "P0309"
+    ]
+   }
+  }
+ }
+}
