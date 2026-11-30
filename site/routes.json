@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-23",
- "model_commit": "5e92f1b",
+ "generated": "2026-11-30",
+ "model_commit": "77d9312",
  "places": [
   "eml1",
   "moon",
@@ -50,7 +50,7 @@
         },
         {
          "source": "mars_surface",
-         "delivered": 1016,
+         "delivered": 806,
          "tanker": false,
          "days": 354
         }
@@ -87,7 +87,7 @@
         },
         {
          "source": "mars_surface",
-         "delivered": 1292,
+         "delivered": 988,
          "tanker": false,
          "days": 366
         }
@@ -137,19 +137,19 @@
         },
         {
          "source": "101955",
-         "delivered": 942,
+         "delivered": 891,
          "tanker": false,
          "days": 1012
         },
         {
          "source": "162173",
-         "delivered": 969,
+         "delivered": 919,
          "tanker": false,
          "days": 984
         },
         {
          "source": "moon_surface",
-         "delivered": 1102,
+         "delivered": 965,
          "tanker": false,
          "days": 284
         }
@@ -168,13 +168,13 @@
         },
         {
          "source": "101955",
-         "delivered": 1299,
+         "delivered": 1033,
          "tanker": false,
          "days": 1013
         },
         {
          "source": "162173",
-         "delivered": 2932,
+         "delivered": 2069,
          "tanker": false,
          "days": 985
         }
@@ -203,16 +203,16 @@
          "days": 650
         },
         {
+         "source": "mars_surface",
+         "delivered": 830,
+         "tanker": false,
+         "days": 651
+        },
+        {
          "source": "101955",
          "delivered": 1021,
          "tanker": false,
          "days": 347
-        },
-        {
-         "source": "mars_surface",
-         "delivered": 1035,
-         "tanker": false,
-         "days": 651
         },
         {
          "source": "162173",
@@ -240,6 +240,12 @@
          "days": 650
         },
         {
+         "source": "mars_surface",
+         "delivered": 922,
+         "tanker": false,
+         "days": 651
+        },
+        {
          "source": "101955",
          "delivered": 1041,
          "tanker": false,
@@ -250,12 +256,6 @@
          "delivered": 1135,
          "tanker": false,
          "days": 636
-        },
-        {
-         "source": "mars_surface",
-         "delivered": 1169,
-         "tanker": false,
-         "days": 651
         }
        ]
       },
@@ -303,19 +303,19 @@
         },
         {
          "source": "moon_surface",
-         "delivered": 1011,
+         "delivered": 896,
          "tanker": false,
          "days": 706
         },
         {
          "source": "162173",
-         "delivered": 1077,
+         "delivered": 1027,
          "tanker": false,
          "days": 304
         },
         {
          "source": "101955",
-         "delivered": 1611,
+         "delivered": 1553,
          "tanker": false,
          "days": 1051
         }
@@ -334,13 +334,13 @@
         },
         {
          "source": "162173",
-         "delivered": 1246,
+         "delivered": 986,
          "tanker": false,
          "days": 302
         },
         {
          "source": "101955",
-         "delivered": 2858,
+         "delivered": 2258,
          "tanker": false,
          "days": 1052
         }
@@ -375,16 +375,16 @@
          "days": 211
         },
         {
+         "source": "mars_surface",
+         "delivered": 715,
+         "tanker": false,
+         "days": 213
+        },
+        {
          "source": "101955",
          "delivered": 715,
          "tanker": false,
          "days": 624
-        },
-        {
-         "source": "mars_surface",
-         "delivered": 855,
-         "tanker": false,
-         "days": 213
         }
        ]
       },
@@ -419,7 +419,7 @@
         },
         {
          "source": "mars_surface",
-         "delivered": 980,
+         "delivered": 806,
          "tanker": false,
          "days": 214
         }
@@ -469,19 +469,19 @@
         },
         {
          "source": "162173",
-         "delivered": 702,
+         "delivered": 664,
          "tanker": false,
          "days": 730
         },
         {
          "source": "moon_surface",
-         "delivered": 813,
+         "delivered": 733,
          "tanker": false,
          "days": 206
         },
         {
          "source": "101955",
-         "delivered": 859,
+         "delivered": 824,
          "tanker": false,
          "days": 294
         }
@@ -500,13 +500,13 @@
         },
         {
          "source": "162173",
-         "delivered": 1144,
+         "delivered": 888,
          "tanker": false,
          "days": 731
         },
         {
          "source": "101955",
-         "delivered": 1243,
+         "delivered": 984,
          "tanker": false,
          "days": 293
         }
@@ -590,7 +590,7 @@
         },
         {
          "source": "mars_surface",
-         "delivered": 6868,
+         "delivered": 5420,
          "tanker": false,
          "days": 354
         }
@@ -627,7 +627,7 @@
         },
         {
          "source": "mars_surface",
-         "delivered": 8759,
+         "delivered": 6662,
          "tanker": false,
          "days": 366
         }
@@ -677,19 +677,19 @@
         },
         {
          "source": "101955",
-         "delivered": 6130,
+         "delivered": 5731,
          "tanker": false,
          "days": 1012
         },
         {
          "source": "162173",
-         "delivered": 6312,
+         "delivered": 5916,
          "tanker": false,
          "days": 984
         },
         {
          "source": "moon_surface",
-         "delivered": 7060,
+         "delivered": 6035,
          "tanker": false,
          "days": 284
         }
@@ -708,13 +708,13 @@
         },
         {
          "source": "101955",
-         "delivered": 9682,
+         "delivered": 7588,
          "tanker": false,
          "days": 1013
         },
         {
          "source": "162173",
-         "delivered": 22433,
+         "delivered": 15667,
          "tanker": false,
          "days": 985
         }
@@ -744,7 +744,7 @@
         },
         {
          "source": "mars_surface",
-         "delivered": 6435,
+         "delivered": 5612,
          "tanker": false,
          "days": 651
         },
@@ -774,16 +774,16 @@
          "days": 650
         },
         {
+         "source": "mars_surface",
+         "delivered": 6225,
+         "tanker": false,
+         "days": 651
+        },
+        {
          "source": "101955",
          "delivered": 6700,
          "tanker": false,
          "days": 351
-        },
-        {
-         "source": "mars_surface",
-         "delivered": 7215,
-         "tanker": false,
-         "days": 651
         }
        ]
       },
@@ -825,13 +825,13 @@
         },
         {
          "source": "moon_surface",
-         "delivered": 5942,
+         "delivered": 5440,
          "tanker": false,
          "days": 706
         },
         {
          "source": "101955",
-         "delivered": 10459,
+         "delivered": 10198,
          "tanker": false,
          "days": 1051
         }
@@ -850,7 +850,7 @@
         },
         {
          "source": "101955",
-         "delivered": 19296,
+         "delivered": 16612,
          "tanker": false,
          "days": 1052
         }
@@ -892,7 +892,7 @@
         },
         {
          "source": "mars_surface",
-         "delivered": 4744,
+         "delivered": 4658,
          "tanker": false,
          "days": 213
         }
@@ -929,7 +929,7 @@
         },
         {
          "source": "mars_surface",
-         "delivered": 5346,
+         "delivered": 5239,
          "tanker": false,
          "days": 214
         }
@@ -979,19 +979,19 @@
         },
         {
          "source": "moon_surface",
-         "delivered": 4265,
+         "delivered": 4212,
          "tanker": false,
          "days": 206
         },
         {
          "source": "162173",
-         "delivered": 4419,
+         "delivered": 4391,
          "tanker": false,
          "days": 935
         },
         {
          "source": "101955",
-         "delivered": 5388,
+         "delivered": 5365,
          "tanker": false,
          "days": 294
         }
@@ -1010,13 +1010,13 @@
         },
         {
          "source": "162173",
-         "delivered": 6739,
+         "delivered": 6562,
          "tanker": false,
          "days": 731
         },
         {
          "source": "101955",
-         "delivered": 7239,
+         "delivered": 7066,
          "tanker": false,
          "days": 293
         }
