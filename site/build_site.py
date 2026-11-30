@@ -13,7 +13,7 @@ def wrap(html):
     return head + html + '\n</body></html>\n'
 
 (docs / 'index.html').write_text(wrap((root / 'site' / 'index.html').read_text()))
-for page in ('library.html', 'research.html', 'parameters.html', 'routes.html', 'wallpapers.html'):
+for page in ('library.html', 'research.html', 'parameters.html', 'routes.html', 'trade-network.html', 'wallpapers.html'):
     (docs / page).write_text(wrap((root / 'site' / page).read_text()))
 shutil.copy(root / 'site' / 'wallpaper.html', docs / 'wallpaper.html')   # full document; the daily workflow renders it to docs/wallpaper/*.png
 # refreshed by site/build_library.py, site/fetch_orbits.py and site/build_research.py
