@@ -1,0 +1,616 @@
+{
+ "generated": "2026-11-30",
+ "model_commit": "1600b80",
+ "ship_dv_budget_km_s": 7.973,
+ "hardware_usd_kg": [
+  0,
+  10000,
+  30000,
+  1000000
+ ],
+ "hardware_sources": [
+  "transport only",
+  "P0889 (low)",
+  "P0333",
+  "P0889"
+ ],
+ "warning": [
+  {
+   "route": "earth>mars",
+   "windows": 11,
+   "fastest_days": 67.0,
+   "fastest_range": [
+    50.0,
+    81.0
+   ],
+   "fastest_dv": 7.91,
+   "fastest_close_headon": 21.7,
+   "cheapest_days": 316.0,
+   "cheapest_dv": 3.6
+  },
+  {
+   "route": "earth>phobos",
+   "windows": 11,
+   "fastest_days": 67.0,
+   "fastest_range": [
+    50.0,
+    81.0
+   ],
+   "fastest_dv": 7.91,
+   "fastest_close_headon": 20.0,
+   "cheapest_days": 316.0,
+   "cheapest_dv": 3.6
+  },
+  {
+   "route": "moon>mars",
+   "windows": 11,
+   "fastest_days": 72.0,
+   "fastest_range": [
+    54.0,
+    87.0
+   ],
+   "fastest_dv": 7.89,
+   "fastest_close_headon": 20.6,
+   "cheapest_days": 316.0,
+   "cheapest_dv": 1.63
+  },
+  {
+   "route": "mars>earth",
+   "windows": 11,
+   "fastest_days": 79.0,
+   "fastest_range": [
+    56.0,
+    93.0
+   ],
+   "fastest_dv": 7.9,
+   "fastest_close_headon": 27.2,
+   "cheapest_days": 288.0,
+   "cheapest_dv": 2.05
+  },
+  {
+   "route": "phobos>earth",
+   "windows": 11,
+   "fastest_days": 83.0,
+   "fastest_range": [
+    60.0,
+    98.0
+   ],
+   "fastest_dv": 7.88,
+   "fastest_close_headon": 26.7,
+   "cheapest_days": 288.0,
+   "cheapest_dv": 1.82
+  },
+  {
+   "route": "mars>eml1",
+   "windows": 11,
+   "fastest_days": 79.0,
+   "fastest_range": [
+    56.0,
+    93.0
+   ],
+   "fastest_dv": 7.9,
+   "fastest_close_headon": 17.0,
+   "cheapest_days": 288.0,
+   "cheapest_dv": 2.05
+  },
+  {
+   "route": "101955>earth",
+   "windows": 4,
+   "fastest_days": 27.0,
+   "fastest_range": [
+    22.0,
+    52.0
+   ],
+   "fastest_dv": 7.88,
+   "fastest_close_headon": 22.6,
+   "cheapest_days": 384.0,
+   "cheapest_dv": 0.52
+  },
+  {
+   "route": "162173>earth",
+   "windows": 6,
+   "fastest_days": 69.0,
+   "fastest_range": [
+    11.0,
+    75.0
+   ],
+   "fastest_dv": 7.86,
+   "fastest_close_headon": 24.1,
+   "cheapest_days": 438.0,
+   "cheapest_dv": 0.5
+  },
+  {
+   "route": "101955>mars",
+   "windows": 8,
+   "fastest_days": 94.0,
+   "fastest_range": [
+    71.0,
+    108.0
+   ],
+   "fastest_dv": 7.93,
+   "fastest_close_headon": 19.5,
+   "cheapest_days": 424.0,
+   "cheapest_dv": 2.41
+  },
+  {
+   "route": "162173>mars",
+   "windows": 6,
+   "fastest_days": 105.0,
+   "fastest_range": [
+    31.0,
+    117.0
+   ],
+   "fastest_dv": 7.93,
+   "fastest_close_headon": 17.6,
+   "cheapest_days": 378.0,
+   "cheapest_dv": 2.0
+  },
+  {
+   "route": "phobos>mars",
+   "local": true,
+   "fastest_days": 0.093,
+   "fastest_dv": 0.53
+  },
+  {
+   "route": "mars>phobos",
+   "local": true,
+   "fastest_days": 0.093,
+   "fastest_dv": 0.673
+  },
+  {
+   "route": "moon>earth",
+   "local": true,
+   "fastest_days": 4.98,
+   "fastest_dv": 0.821
+  },
+  {
+   "route": "eml1>earth",
+   "local": true,
+   "fastest_days": 4.0,
+   "fastest_dv": 0.636
+  },
+  {
+   "route": "earth>moon",
+   "local": true,
+   "fastest_days": 4.98,
+   "fastest_dv": 3.106
+  },
+  {
+   "route": "eml1>moon",
+   "local": true,
+   "fastest_days": 4.0,
+   "fastest_dv": 0.0
+  }
+ ],
+ "reach": {
+  "mars": {
+   "1000": [
+    0.05,
+    0.15
+   ],
+   "10000": [
+    0.78,
+    0.9
+   ],
+   "100000": [
+    1.33,
+    1.47
+   ]
+  },
+  "phobos": {
+   "1000": [
+    0.01,
+    0.01
+   ],
+   "10000": [
+    0.23,
+    0.35
+   ],
+   "100000": [
+    0.76,
+    0.99
+   ]
+  },
+  "earth": {
+   "1000": [
+    0.07,
+    0.11
+   ],
+   "10000": [
+    1.41,
+    1.53
+   ],
+   "100000": [
+    2.85,
+    2.99
+   ]
+  },
+  "moon": {
+   "1000": [
+    0.06,
+    0.14
+   ],
+   "10000": [
+    0.49,
+    0.54
+   ],
+   "100000": [
+    0.66,
+    0.75
+   ]
+  }
+ },
+ "local_reach": {
+  "phobos>mars": {
+   "1000": 0.537,
+   "10000": 3.666,
+   "100000": null
+  },
+  "mars>phobos": {
+   "1000": 0.13,
+   "10000": null,
+   "100000": null
+  },
+  "moon>earth": {
+   "1000": 0.126,
+   "10000": 1.385,
+   "100000": 2.882
+  },
+  "eml1>earth": {
+   "1000": 0.127,
+   "10000": 1.383,
+   "100000": 2.919
+  },
+  "earth>moon": {
+   "1000": 0.172,
+   "10000": 0.469,
+   "100000": 0.663
+  },
+  "eml1>moon": {
+   "1000": 0.185,
+   "10000": 0.52,
+   "100000": 0.747
+  }
+ },
+ "ratios": [
+  {
+   "route": "earth>mars",
+   "fastest_strike|1000": [
+    0.72,
+    0.96,
+    0.98,
+    1.0
+   ],
+   "fastest_strike|10000": [
+    0.66,
+    0.94,
+    0.98,
+    1.0
+   ],
+   "cheapest_strike|1000": [
+    0.22,
+    0.88,
+    0.95,
+    1.0
+   ],
+   "cheapest_strike|10000": [
+    0.2,
+    0.87,
+    0.95,
+    1.0
+   ]
+  },
+  {
+   "route": "earth>phobos",
+   "fastest_strike|1000": [
+    0.76,
+    0.97,
+    0.99,
+    1.0
+   ],
+   "fastest_strike|10000": [
+    0.75,
+    0.96,
+    0.99,
+    1.0
+   ],
+   "cheapest_strike|1000": [
+    0.24,
+    0.89,
+    0.96,
+    1.0
+   ],
+   "cheapest_strike|10000": [
+    0.23,
+    0.89,
+    0.96,
+    1.0
+   ]
+  },
+  {
+   "route": "moon>mars",
+   "fastest_strike|1000": [
+    2.33,
+    1.21,
+    1.08,
+    1.0
+   ],
+   "fastest_strike|10000": [
+    2.15,
+    1.19,
+    1.07,
+    1.0
+   ],
+   "cheapest_strike|1000": [
+    0.6,
+    0.94,
+    0.98,
+    1.0
+   ],
+   "cheapest_strike|10000": [
+    0.56,
+    0.93,
+    0.97,
+    1.0
+   ]
+  },
+  {
+   "route": "mars>earth",
+   "fastest_strike|1000": [
+    46.63,
+    1.68,
+    1.23,
+    1.01
+   ],
+   "fastest_strike|10000": [
+    31.62,
+    1.67,
+    1.23,
+    1.01
+   ],
+   "cheapest_strike|1000": [
+    14.79,
+    1.22,
+    1.07,
+    1.0
+   ],
+   "cheapest_strike|10000": [
+    10.24,
+    1.21,
+    1.07,
+    1.0
+   ]
+  },
+  {
+   "route": "phobos>earth",
+   "fastest_strike|1000": [
+    34.44,
+    1.5,
+    1.17,
+    1.01
+   ],
+   "fastest_strike|10000": [
+    23.12,
+    1.49,
+    1.16,
+    1.0
+   ],
+   "cheapest_strike|1000": [
+    13.34,
+    1.19,
+    1.06,
+    1.0
+   ],
+   "cheapest_strike|10000": [
+    9.27,
+    1.18,
+    1.06,
+    1.0
+   ]
+  },
+  {
+   "route": "101955>earth",
+   "fastest_strike|1000": [
+    39.27,
+    1.55,
+    1.19,
+    1.01
+   ],
+   "fastest_strike|10000": [
+    26.38,
+    1.54,
+    1.18,
+    1.01
+   ],
+   "cheapest_strike|1000": [
+    16.34,
+    1.23,
+    1.08,
+    1.0
+   ],
+   "cheapest_strike|10000": [
+    11.19,
+    1.22,
+    1.07,
+    1.0
+   ]
+  },
+  {
+   "route": "162173>earth",
+   "fastest_strike|1000": [
+    33.72,
+    1.5,
+    1.17,
+    1.01
+   ],
+   "fastest_strike|10000": [
+    22.79,
+    1.48,
+    1.16,
+    1.0
+   ],
+   "cheapest_strike|1000": [
+    11.8,
+    1.19,
+    1.06,
+    1.0
+   ],
+   "cheapest_strike|10000": [
+    8.15,
+    1.18,
+    1.06,
+    1.0
+   ]
+  },
+  {
+   "route": "101955>mars",
+   "fastest_strike|1000": [
+    3.27,
+    1.35,
+    1.13,
+    1.0
+   ],
+   "fastest_strike|10000": [
+    3.0,
+    1.33,
+    1.12,
+    1.0
+   ],
+   "cheapest_strike|1000": [
+    1.56,
+    1.08,
+    1.03,
+    1.0
+   ],
+   "cheapest_strike|10000": [
+    1.43,
+    1.06,
+    1.02,
+    1.0
+   ]
+  },
+  {
+   "route": "162173>mars",
+   "fastest_strike|1000": [
+    3.28,
+    1.28,
+    1.11,
+    1.0
+   ],
+   "fastest_strike|10000": [
+    2.95,
+    1.27,
+    1.1,
+    1.0
+   ],
+   "cheapest_strike|1000": [
+    1.1,
+    1.01,
+    1.0,
+    1.0
+   ],
+   "cheapest_strike|10000": [
+    0.99,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "route": "phobos>mars",
+   "local": true,
+   "fastest_strike|1000": [
+    0.97,
+    0.99,
+    1.0,
+    1.0
+   ],
+   "fastest_strike|10000": [
+    0.66,
+    0.92,
+    0.97,
+    1.0
+   ]
+  },
+  {
+   "route": "mars>phobos",
+   "local": true,
+   "fastest_strike|1000": [
+    1.07,
+    1.01,
+    1.0,
+    1.0
+   ],
+   "fastest_strike|10000": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "route": "moon>earth",
+   "local": true,
+   "fastest_strike|1000": [
+    6.2,
+    1.09,
+    1.03,
+    1.0
+   ],
+   "fastest_strike|10000": [
+    4.38,
+    1.09,
+    1.03,
+    1.0
+   ]
+  },
+  {
+   "route": "eml1>earth",
+   "local": true,
+   "fastest_strike|1000": [
+    6.33,
+    1.1,
+    1.03,
+    1.0
+   ],
+   "fastest_strike|10000": [
+    4.48,
+    1.09,
+    1.03,
+    1.0
+   ]
+  },
+  {
+   "route": "earth>moon",
+   "local": true,
+   "fastest_strike|1000": [
+    0.4,
+    0.94,
+    0.98,
+    1.0
+   ],
+   "fastest_strike|10000": [
+    0.39,
+    0.94,
+    0.98,
+    1.0
+   ]
+  },
+  {
+   "route": "eml1>moon",
+   "local": true,
+   "fastest_strike|1000": [
+    1.03,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "fastest_strike|10000": [
+    0.98,
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ ]
+}

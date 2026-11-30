@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body>
+<title>Security and orbital combat (experimental) · Deep Space Strategy</title>
+<meta name="description" content="Experimental, work in progress: how much warning a defender gets when a ship departs toward it, what it costs to meet an incoming strike, and how attacker and defender costs compare between Earth, the Moon and Mars, 2026 to 2051. Challenges welcome.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="page.css">
+<style>
+main{max-width:1040px}
+main>*{min-width:0;max-width:100%}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;align-items:baseline}
+.nav .brand{font-family:var(--f-display);font-weight:700;font-size:20px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);text-decoration:none;margin-right:auto}
+.nav a:not(.brand){color:var(--dim);text-decoration:none}
+.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.wip{border:2px solid var(--sun);border-radius:8px;padding:16px 20px;background:var(--deck);display:flex;flex-direction:column;gap:8px}
+.wip strong{font-family:var(--f-display);font-size:26px;letter-spacing:.05em;text-transform:uppercase;color:var(--sun);line-height:1.1}
+.wip p{margin:0}
+.wip .cta{display:inline-block;margin-top:4px;padding:7px 14px;border:1px solid var(--sun);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:500}
+.cond{border-left:3px solid var(--sun);background:var(--deck);padding:10px 14px;border-radius:0 6px 6px 0;font-size:14.5px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg span{font-size:12.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+.seg button{font:inherit;font-size:13.5px;background:transparent;border:1px solid var(--rule);border-radius:6px;color:var(--dim);padding:4px 11px;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--sun);color:var(--ink)}
+.tablewrap{max-width:100%;overflow-x:auto;border:1px solid var(--rule);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--dim);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.sub{display:block;color:var(--dim);font-size:12.5px}
+.foot{color:var(--dim);font-size:13.5px}
+dl.terms{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:14.5px}
+dl.terms dt{font-weight:600}
+dl.terms dd{margin:0}
+code{font-family:var(--f-mono);font-size:12.5px}
+</style>
+<main>
+  <nav class="nav"><a class="brand" href="index.html">Deep Space Strategy</a><a href="index.html">Home</a><a href="library.html">Library</a><a href="research.html">Research</a><a href="parameters.html">Parameters</a><a href="routes.html">Routes</a><a href="security.html" aria-current="page">Security</a><a href="https://solmaps.deepspacestrategy.org/">Maps</a><a href="https://github.com/bhanneke/deep-space-strategy">GitHub</a></nav>
+
+  <section class="wip" aria-label="Experimental, work in progress">
+    <strong>Experimental · work in progress</strong>
+    <p>This page shows a first model of security between Earth, the Moon and Mars: how much warning a defender gets, what it costs to meet an incoming strike, and how the costs of attack and defence compare. The numbers will change, and some may be wrong. Three internal reviews have re-derived them by hand; each found errors we then fixed. Nobody outside the project has reviewed the model yet.</p>
+    <p>Two conditions shape every result below. <b>The defence figures assume the defender tracks the strike and can launch a day or more ahead</b>; with an hour's notice they rise sharply. <b>The cost ratios charge both sides the same price per kilogram of hardware</b>; ratios near 1 at high hardware prices follow from that choice and say nothing about location.</p>
+    <p>Please challenge it: which assumption looks wrong, which source we missed, which case we left out. The physics comes from <a href="https://solmaps.deepspacestrategy.org/">solmaps</a>, the prices from the <a href="trade-network.html">trade network</a>, the inputs from the <a href="parameters.html">parameter register</a>.</p>
+    <p><a class="cta" href="https://github.com/bhanneke/deep-space-strategy/issues/new?title=Security%3A%20" rel="noopener">Challenge an assumption on GitHub</a></p>
+  </section>
+
+  <h1>Security and orbital combat</h1>
+  <p class="lede">Ships between the planets fly on orbits a defender can calculate. This page asks three questions: how long before a strike arrives does a defender see the ship leave, what does it cost to meet the strike before it hits, and who pays more per kilogram, attacker or defender.</p>
+
+  <dl class="terms">
+    <dt>Strike</dt><dd>A ship or projectile that does not brake at its target and hits it at the speed it arrives with (the closing speed). An ordinary arrival brakes into orbit; a strike saves that braking burn.</dd>
+    <dt>Δv</dt><dd>Delta-v: the change of speed a ship must make, in km/s. A loaded Starship-class ship (100 t dry, 100 t payload, 1,600 t of propellant) has about <span id="budget"></span> km/s on one tank.</dd>
+    <dt>Warning</dt><dd>Time from the departure burn, which telescopes can see, to impact. It is warning that a ship has left. An ordinary cargo flight and a strike follow the same path until days before arrival, so telling them apart is a separate problem.</dd>
+    <dt>LEO, L1</dt><dd>Low Earth orbit (300 km); Earth–Moon L1, the balance point between Earth's and the Moon's gravity.</dd>
+  </dl>
+
+  <h2>1. How much warning</h2>
+  <p>For every launch window between 2026 and 2051, the fastest strike a loaded ship can fly on one tank, and the cheapest strike. Medians over the windows; the range shows the spread from window to window.</p>
+  <div class="tablewrap"><table id="warn"><thead><tr><th>From → to</th><th class="num">Fastest strike<span class="sub">days (range)</span></th><th class="num">its Δv<span class="sub">km/s</span></th><th class="num">closing speed<span class="sub">head-on, km/s</span></th><th class="num">Cheapest strike<span class="sub">days</span></th><th class="num">its Δv<span class="sub">km/s</span></th></tr></thead><tbody></tbody></table></div>
+  <p class="foot">Inside a planet system (bottom rows) a ship flies the same transfer whether it is fast or cheap: warning equals that flight time. From L1 a ship drops toward the Moon with almost no burn (a small nudge, below 0.01 km/s in this model).</p>
+
+  <h2>2. What it costs to meet a strike</h2>
+  <p>The Δv an interceptor needs to meet the strike at a given distance from its target. The interceptor starts at the target, the strike picks the approach that costs the defender more, and both move in the same plane, which is the defender's best case.</p>
+  <p class="cond"><b>Condition:</b> these figures assume the defender tracks the strike and can launch a day or more ahead; the cheapest paths leave 2 to 5 days before impact. With only an hour's notice, meeting a strike 10,000 km out of LEO costs about 4.6 km/s instead of 1.5, and 100,000 km out of LEO cannot be reached at all.</p>
+  <div class="tablewrap"><table id="reach"><thead><tr><th>Target</th><th class="num">1,000 km out</th><th class="num">10,000 km out</th><th class="num">100,000 km out</th></tr></thead><tbody></tbody></table></div>
+  <p class="foot">km/s; the range covers the routes and windows that lead to each target. Gravity sets the cost: meeting a strike far out means climbing out of the target's gravity well.</p>
+
+  <h2>3. Who pays more</h2>
+  <p>The break-even mass ratio: the cost of one kilogram of strike (built, brought to its base, fuelled for its Δv) divided by the cost of one kilogram of interceptor at the target (built, brought there, fuelled to meet the strike). The defence costs less than the attack as long as the interceptor's mass divided by the strike's stays below this number. How much interceptor mass a kill needs is not known yet.</p>
+  <p class="cond"><b>Condition:</b> both sides pay the same price per kilogram of hardware, from the parameter register (<a href="parameters.html#P0889"><code>P0889</code></a>, <a href="parameters.html#P0333"><code>P0333</code></a>). Where hardware is expensive, both sides' costs are mostly hardware and the ratio tends to 1 by construction. The "transport only" column shows what location alone does.</p>
+  <div class="controls"><div class="seg" id="kind"><span>Strike</span></div><div class="seg" id="dist"><span>Interceptor meets it</span></div></div>
+  <div class="tablewrap"><table id="ratio"><thead><tr><th>From → to</th><th class="num">Transport only</th><th class="num">Hardware 10,000 USD/kg</th><th class="num">30,000 USD/kg</th><th class="num">1,000,000 USD/kg</th></tr></thead><tbody></tbody></table></div>
+  <p class="foot">Prices of the trade model for the window's decade (2030, 2040, 2050); medians over the windows 2026–2051.</p>
+
+  <h2>What it shows so far</h2>
+  <ol>
+    <li><b>Earth sees a strike from Mars about two and a half months before it hits</b> (median 79 days), and a strike from an asteroid passing close to Earth sooner: from Bennu 27 days in the median, 22 to 52 depending on the window. Asteroid figures depend on each asteroid's close passes. Inside a planet system warning shrinks to days between Earth and the Moon, and about two hours between Phobos and low Mars orbit.</li>
+    <li><b>Close defence is cheap, far defence is not.</b> Meeting a strike 1,000 km out costs about 0.1 km/s; 100,000 km out it costs the climb out of the gravity well, about 2.9 km/s at LEO and 1.4 at Mars, and only with days of notice.</li>
+    <li><b>In transport costs, Earth holds a large edge</b>: its defence costs less than an attack from Mars or an asteroid unless its interceptors must outweigh the strike 15 to 47 times. Whether that edge survives depends on what military hardware costs per kilogram and how much interceptor mass a kill needs.</li>
+  </ol>
+
+  <h2>How the numbers come about</h2>
+  <p><b>Transfers.</b> For every departure day from 2026 to 2051 and every flight time from 5 to 500 days, Lambert's problem between the bodies' real positions (solmaps' ephemeris and Lambert solver), with burns at the parking orbit as in solmaps. Launch windows follow each pair's synodic period. A strike pays only the departure burn; an arrival pays departure and capture.</p>
+  <p><b>Interception.</b> In the target body's frame: the strike's path near the target follows from its speed there (two-body motion); the interceptor's path is any Lambert arc up to 20 revolutions, launched up to five days and at most the warning time before the meeting; the cheapest one counts.</p>
+  <p><b>Costs.</b> A kilogram of hardware costs its build price (same on both sides) plus bringing it from Earth to its base plus propellant at the base's price, through the rocket equation; prices come from the trade network model.</p>
+  <h2>Limits</h2>
+  <ul>
+    <li>Interception in one plane (out-of-plane strikes cost the defender more); detection at the departure burn; strikes not told apart from cargo; last-minute dodges not modelled.</li>
+    <li>Targets at Earth–Moon L1 and on asteroids are not modelled. The window starting in late 2026 sits at the edge of the data and is left out.</li>
+    <li>The ship's engine performance (370 s) and the mix of Starship versions have no register row yet.</li>
+  </ul>
+  <p class="foot">Download the numbers as <a href="security.json">security.json</a>. Model version <span id="ver"></span>.</p>
+</main>
+<script>
+(async () => {
+  const D = await (await fetch('security.json')).json();
+  const N = {earth: 'LEO', eml1: 'Earth–Moon L1', moon: 'low lunar orbit', mars: 'low Mars orbit', phobos: 'Phobos', '101955': 'Bennu', '162173': 'Ryugu'};
+  const name = k => k.split('>').map(x => N[x] || x).join(' → ');
+  const $ = id => document.getElementById(id);
+  const f = (v, d = 1) => v == null ? '–' : (d === 2 && v > 0 && v < 0.01) || (d === 2 && v === 0) ? '< 0.01' : Number(v).toFixed(d);
+  $('budget').textContent = f(D.ship_dv_budget_km_s, 1);
+  $('ver').textContent = `${D.model_commit}, ${D.generated}`;
+  const dur = d => d < 1 ? (d * 24).toFixed(1) + ' h' : Math.round(d) + ' d';
+  $('warn').querySelector('tbody').innerHTML = D.warning.map(w => w.local
+    ? `<tr><td>${name(w.route)}</td><td class="num">${dur(w.fastest_days)}</td><td class="num">${f(w.fastest_dv, 2)}</td><td class="num">–</td><td class="num">${dur(w.fastest_days)}</td><td class="num">${f(w.fastest_dv, 2)}</td></tr>`
+    : `<tr><td>${name(w.route)}</td><td class="num">${Math.round(w.fastest_days)} (${w.fastest_range[0]}–${w.fastest_range[1]})</td><td class="num">${f(w.fastest_dv, 2)}</td><td class="num">${f(w.fastest_close_headon)}</td><td class="num">${Math.round(w.cheapest_days)}</td><td class="num">${f(w.cheapest_dv, 2)}</td></tr>`).join('');
+  const rr = v => v ? (v[0] === v[1] ? f(v[0], 2) : `${f(v[0], 2)}–${f(v[1], 2)}`) : '–';
+  $('reach').querySelector('tbody').innerHTML = ['earth', 'mars', 'phobos', 'moon'].filter(t => D.reach[t]).map(t =>
+    `<tr><td>${N[t]}</td>${['1000', '10000', '100000'].map(d => `<td class="num">${rr(D.reach[t][d])}</td>`).join('')}</tr>`).join('')
+    + Object.entries(D.local_reach).map(([k, r]) => `<tr><td>${N[k.split('>')[1]]}, strike from ${N[k.split('>')[0]]}<span class="sub">warning only hours or days</span></td>${['1000', '10000', '100000'].map(d => `<td class="num">${r[d] == null ? 'not reachable' : f(r[d], 2)}</td>`).join('')}</tr>`).join('');
+  const st = {kind: 'fastest_strike', dist: '1000'};
+  const seg = (el, items, key) => items.forEach(([v, l]) => { const b = document.createElement('button'); b.textContent = l; b.dataset.v = v; b.onclick = () => { st[key] = v; draw(); }; el.appendChild(b); });
+  seg($('kind'), [['fastest_strike', 'Fastest'], ['cheapest_strike', 'Cheapest']], 'kind');
+  seg($('dist'), [['1000', '1,000 km out'], ['10000', '10,000 km out']], 'dist');
+  function draw() {
+    for (const k of ['kind', 'dist']) $(k).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === st[k])));
+    $('ratio').querySelector('tbody').innerHTML = D.ratios.filter(r => !(r.local && st.kind === 'cheapest_strike')).map(r => {
+      const v = r[`${r.local ? 'fastest_strike' : st.kind}|${st.dist}`] || [];
+      return `<tr><td>${name(r.route)}${r.local ? '<span class="sub">inside a planet system</span>' : ''}</td>${[0, 1, 2, 3].map(i => `<td class="num">${f(v[i], 2)}</td>`).join('')}</tr>`;
+    }).join('');
+  }
+  draw();
+})();
+</script>
+
+</body></html>
